@@ -21,3 +21,6 @@ I then set the hostname for rw01-kerry
 **Deliverable 1:  Using rw01's web browser, go to champlain.edu.  Take a screenshot that shows your vsphere console name and your browser window similar to the following screenshot.**
 
 ![{7BC13C67-0D3E-44D3-B408-9043C0209A4B}](https://github.com/user-attachments/assets/7a7586f1-eff2-4cd4-99cd-ef680112bc67)
+
+![image](https://github.com/user-attachments/assets/fbb4def1-214c-4188-99ce-f7f18f219159)
+
