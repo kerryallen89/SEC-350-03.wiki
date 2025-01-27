@@ -24,3 +24,10 @@ I then set the hostname for rw01-kerry
 
 ![image](https://github.com/user-attachments/assets/fbb4def1-214c-4188-99ce-f7f18f219159)
 
+
+removed hashtags to uncomment these two statements:
+
+![image](https://github.com/user-attachments/assets/bd59c4a0-b902-4f86-b960-9380788b24c3)
+
+I then confirmed that rsyslog was listening to port 514. 
+
