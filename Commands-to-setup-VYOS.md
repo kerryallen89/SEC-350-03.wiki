@@ -9,7 +9,7 @@ commit
 save
 ````
 
-### Commands to Set Interfaces:
+### Commands to set Interfaces:
 
 ````
 configure
