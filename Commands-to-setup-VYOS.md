@@ -10,7 +10,6 @@ save
 ````
 
 ### Commands to set Interfaces:
-
 ````
 configure
 
@@ -30,6 +29,20 @@ commit
 
 save
 ````
+
+### How to set up Gateway and DNS:
+````
+configure
+
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+
+set system name-server 10.0.17.2
+
+commit
+
+save
+````
+
 ### How to set up NAT and DNS Forwarding:
 ````
 configure
