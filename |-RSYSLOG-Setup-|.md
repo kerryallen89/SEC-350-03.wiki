@@ -48,3 +48,5 @@ sudo logger -t test TESTFROMWEB01TOLOG01
 **This is what you should get when it is successful:**
 
 ![image](https://github.com/user-attachments/assets/2d3583f1-fc8f-4268-a0de-d52653dd823b)
+
+### Time Standardization Config:
