@@ -6,4 +6,8 @@ This shows the current time and date in EST, but the specific log entry that may
 
 ![{23C131C7-6338-42E6-9CAC-66A73F9A0806}](https://github.com/user-attachments/assets/c6720ade-d1fa-48bf-8f1e-b5d7841cfb09)
 
-By commenting out **$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat**, we enable high precision timestamps as rsyslog by default does **NOT**.
+By commenting out **$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat**, we enable high precision timestamps, as rsyslog by default does **NOT**. 
+
+![{1BE8A259-FCAA-458A-BB5E-82544036B228}](https://github.com/user-attachments/assets/80ad382f-4f70-404d-958c-c4a45809455c)
+
+This shows two log tests after restarting rsyslog using **systemctl restart rsyslog**.
