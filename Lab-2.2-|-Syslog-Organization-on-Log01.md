@@ -103,8 +103,64 @@ Reminder.  This config file entry goes on web01 not log01.
 user.notice @172.16.50.5
 authpriv.* @172.16.50.5
 ````
-
 > sudo systemctl restart rsyslog
+
+### rw01->ssh->web01
+
+SSH into web01 from rw01, make sure you type the wrong password at least once, if you've enabled keybased authentication, passwords aren't really an issue so use an invalid user instead.
+
+![image](https://github.com/user-attachments/assets/c267f494-a749-4eef-9145-91cabb563027)
+
+![image](https://github.com/user-attachments/assets/707b9797-b8a3-4b65-bf04-37bc8a2a1ab7)
+
+### fw01: Logging Authorization Events
+
+We are going to adjust the vyos configuration to send authentication messages from fw01 to log01.  Note, vyos does produce a ton of useless authentication messages which we are going to have to deal with at some point.
+
+Get in the habit of changing the default passwords, particularly on systems that are exposed to others.  Figure out how to do this on vyos.  You can also use ssh key-based authentication.
+
+**To Enable Log Fowarding from fw01**
+
+On Fw01-kerry:
+* configure
+* set system syslog host 172.16.50.5 facility authpriv level info
+* commit
+* save
+
+![image](https://github.com/user-attachments/assets/eb08b744-0417-4f87-8631-15596cb230c8)
+
+**Exit out of vyos repeatedly until you are forced to login again  you can do this over ssh or from the console. Login again. This should send fw01 authentication events to your log01 server. Make sure you make a mistake on one of the logins.**
+
+On mgmt01:
+
+![image](https://github.com/user-attachments/assets/346d85e2-e550-4142-bc9d-3573cb885f57)
+
+### Installing Tree on Log01
+
+This section of the lab requires us to set up a tree. This is an issue as we don't have it installed, but below is how we do this :)
+
+Credit to [Gavin Francisco](https://github.com/GavinFrancisco/my-tech-journal/wiki/Lab-2.2---Syslog-Organization-on-log01) for how to create a backup and how to install tree on log01 effectively!
+
+![image](https://github.com/user-attachments/assets/47f40c4b-3b3d-4dff-a1db-cdf77841a26a)
+
+Code inside the file:
+
+![image](https://github.com/user-attachments/assets/5443bbcb-f147-4938-9e8d-f1fe9e4487f1)
+
+Then run `sudo yum clean all` and `sudo yum makecache` as this allows us to get the space necessary to install our tree. Then install tree by running the command:  `sudo yum install -y tree`. If done right, your tree should install!
+
+Now that this is done, we now have to run an ssh command as a non-existent user on mgmt01-kerry to populate our logs 💯 
+
+![image](https://github.com/user-attachments/assets/a7ef05a4-061e-43a9-b519-2e5bbce956c0)
+
+Now if we run a `tree .` command, we should see it start working!
+
+![image](https://github.com/user-attachments/assets/70c104a5-948e-4750-bbf4-6c867cd95de5)
+
+Now, if we look into our log, we will see it showing the failed login attempts!
+
+![image](https://github.com/user-attachments/assets/c9533f15-25ea-4556-81bd-3541f1873a77)
+
 
 ***
 ### Deliverables:
@@ -121,4 +177,10 @@ authpriv.* @172.16.50.5
 
 **Deliverable 3.  Login to log01 via mgmt01, Take a screenshot showing the failed login from your mgmt01 linux system.**
 
+![image](https://github.com/user-attachments/assets/d4ad6237-9928-423f-93e6-298de98407c4)
+
 **Deliverable 4.  Submit a screenshot showing the tree structure of log01 /var/log/remote-syslog directory as well as the contents of a failed login message from fw01. It should look like the following screenshot.  If tree is missing, install it.**
+
+![image](https://github.com/user-attachments/assets/70c104a5-948e-4750-bbf4-6c867cd95de5)
+
+![image](https://github.com/user-attachments/assets/3f569400-8739-41a3-b955-07f5d68aa925)
