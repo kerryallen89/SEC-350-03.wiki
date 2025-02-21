@@ -93,6 +93,18 @@ Modify the rsyslog client configuration on web01 so that authentication events a
 Reminder.  This config file entry goes on web01 not log01. 
 (If you botch this you will set up a logging loop that will rather quickly fill up log01's hard drive.)
 
+**ON WEB01-KERRY**
+
+> sudo nano /etc/rsyslog.d/sec350-client.conf
+
+![image](https://github.com/user-attachments/assets/1d4f0de4-1fd3-4edb-9818-32e9b40eb81e)
+
+````
+user.notice @172.16.50.5
+authpriv.* @172.16.50.5
+````
+
+> sudo systemctl restart rsyslog
 
 ***
 ### Deliverables:
