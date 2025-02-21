@@ -59,3 +59,15 @@ commit
 
 save
 ````
+### How to Change Password for User:
+````
+configure
+
+set system login user [username] authentication plaintext-password [new password]
+
+commit
+
+save
+
+exit
+````
