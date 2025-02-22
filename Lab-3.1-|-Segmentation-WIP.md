@@ -32,9 +32,35 @@ Create a named user and add them to the local administrators group.  Change the 
 
 **RESTART VM TO TAKE EFFECT**
 
-
+## Update fw01 - LAN Configuration
 
 ## Deliverables
+
+In week 1 you created a NAT source rule 10 for the DMZ.   In week 2, you created a new NAT source rule 20 for the LAN.  
+
+In this lab, create a source rule 30 for NAT FROM MGMT to WAN. Refer to your previous lab or better yet, your tech journal for the correct vyOS syntax.
+
+What you should do to configure for NAT and DNS Forwarding on fw01:
+
+````
+configure
+
+set nat source rule description "NAT FROM MGMT to WAN"
+
+set nat source rule 30 outbound-interface eth0
+
+set nat source rule 30 source address 172.16.200.0/28
+
+set nat source rule 30 translation address masquerade
+
+commit
+
+save
+
+show nat source rule 30
+````
+
+
 
 **Deliverable 1:  Validate LAN access (you will test MGMT later) Provide a screenshot similar (change the IP address) to the one below.  From WKS01:**
 
