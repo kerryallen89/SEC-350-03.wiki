@@ -92,7 +92,7 @@ commit
 save
 ````
 
-**LAN-to-DMZ***
+**LAN-to-DMZ**
 ````
 set firewall name LAN-to-DMZ default-action 'drop'
 set firewall name LAN-to-DMZ enable-default-log
