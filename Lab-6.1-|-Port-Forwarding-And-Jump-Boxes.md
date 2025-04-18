@@ -69,4 +69,29 @@ then log back in to kerry-jump
 On traveler, I ran the following commands into PowerShell:
 
 ````
+ssh-keygen -f .\.ssh\jump-kerry
+type C:\Users\kerry.allen-adm\.ssh\jump-kerry.pub | ssh kerry@10.0.17.148 "cat >> key"
 
+# Note: for the command above to work, I had to delete the previous entry inside 
+# the allowed hosts file in .ssh on Traveler
+
+ssh kerry@10.0.17.148
+sudo -i
+cat /home/kerry/key >> /home/kerry-jump/.ssh/authorized_keys
+chown -R kerry-jump:kerry-jump /home/kerry-jump/.ssh
+chmod 600 /home/kerry-jump/.ssh/authorized_keys
+chmod 700 /home/kerry-jump/.ssh/
+sudo passwd -d kerry-jump
+````
+
+### Proof ssh works + Port Forward TCP/22 -> Jump**
+
+![{E817171C-864D-4252-89A4-A802A9CD1B7C}](https://github.com/user-attachments/assets/abb40a7a-40f1-4940-8bd1-eadca0f8e77d)
+
+**Create an account for the internal admin**
+
+So the external user gets into jump using an ssh key, you will still want to manage jump via SSH from mgmt01.  Make sure you have a named administrative user so you can login as something other than champuser.  When you are done you should have a remote unprivileged passwordless user called yourname-jump, a privileged (sudo) user called yourname.  You can check your work with something like:
+
+![{52EC2D42-FA70-46C1-BCC2-D6292CBFEA26}](https://github.com/user-attachments/assets/915382f0-51ef-4930-8d9d-4d273fd67e34)
+
+### Wazuh agent on Jump
