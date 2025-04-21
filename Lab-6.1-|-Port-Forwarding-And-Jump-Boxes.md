@@ -100,7 +100,7 @@ So the external user gets into jump using an ssh key, you will still want to man
 
 ### Wazuh agent on Log
 
-- This was changed from Jump to Log as Jump was turned into our Wazuh Manager, so I put this is agent on an avaialble box which is Log.
+- This was changed from Jump to Log as Jump was turned into our Wazuh Manager, so I put this agent on an available box, which was Log.
 
 **UNABLE TO PERFORM, CANNOT CONNECT TO INTERNET AFTER ASSESSMENT WITHOUT MESSING UP CURRENT SETUP**
 
