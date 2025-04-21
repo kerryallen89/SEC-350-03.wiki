@@ -1,5 +1,9 @@
 **Note: This was completed after the Midterm Assessment**
 
+### Current Network Config of Traveler02:
+
+![{DB00C017-ECC8-445C-966B-09EE1FBD74E6}](https://github.com/user-attachments/assets/af74cdf5-c744-48cd-b78f-6d9372795341)
+
 ## Port Forwarding
 
 We've worked with NAT source rules when dealing with traffic from inside the network going out to the WAN.  Now we are going to add a NAT destination rule (a.k.a. port forwarding) so that any port 80 traffic coming to our firewall's WAN/eth0 interface will be forwarded on to web01. 
@@ -94,4 +98,30 @@ So the external user gets into jump using an ssh key, you will still want to man
 
 ![{52EC2D42-FA70-46C1-BCC2-D6292CBFEA26}](https://github.com/user-attachments/assets/915382f0-51ef-4930-8d9d-4d273fd67e34)
 
-### Wazuh agent on Jump
+### Wazuh agent on Log
+
+- This was changed from Jump to Log as Jump was turned into our Wazuh Manager, so I put this is agent on an avaialble box which is Log.
+
+**UNABLE TO PERFORM, CANNOT CONNECT TO INTERNET AFTER ASSESSMENT WITHOUT MESSING UP CURRENT SETUP**
+
+Due to me unfortunately not being able to perform Curl on the site required in order to download the Agent onto Log01-kerry, I will at least show the steps and what it looks like when it successfully shows up (on my Nginx Agent).
+
+![{D002AB64-CAFD-4095-95B8-4C8B4BF534C1}](https://github.com/user-attachments/assets/8ac5d6bb-4869-4a8d-aa29-36fffc1b359e)
+
+Once you get a successful connection, you want to click "Deploy New Agent" in the Agents Tab. Then you want to fill out the following below, this depends on where you are installing the agent to. For the Wazuh Server Address, it is the address of your WAZUH MANAGER, not the address of your AGENT. So for mine it is **"172.16.50.4"** as shown in the url. 
+
+![{94ABC23E-D253-4E2F-B508-51AEA67CB926}](https://github.com/user-attachments/assets/b87494c3-9459-49fb-91d8-28916092f3bf)
+
+Then you want to assign the Agent to a group, this is made when you create your first agent. So for mine, I am adding it to the "linux" group, this is just for organizational purposes. Then the important part is shown at the bottom, which is the command to install the Agent onto the desired box. Unfortunately it won't work for me without breaking my Firewall's current configs.
+
+![{D8568130-2A77-4190-9C2A-F0FEABA4748A}](https://github.com/user-attachments/assets/db0c20bd-3edc-4921-83d5-29668439249f)
+
+After running the command above, you want to then run these three commands after it to successfully start the agent, which will show up in your dashboard.
+
+![{9EBB2CCC-661E-45A5-A272-E4FD6169781F}](https://github.com/user-attachments/assets/2668cc3e-3260-4f3b-a654-66b3f9a706a5)
+
+![{F7D2AC03-DB06-4AA4-8E52-0D30F2492E21}](https://github.com/user-attachments/assets/3e05d004-a046-4b37-be5f-2650c646dbb9)
+
+### Reflection:
+
+The only issue I had with this lab was Wazuh, as it was with previous labs and on the assessment. Due to this lab being done after the assessment, I wasn't able to do some parts due to how the boxes were in their current state. The one thing I will say that I didn't like is the inconsistencies we had with having to download the agent on Jump which is impossible as our Wazuh Manager is on Jump. I understand the reasoning behind it, but it gave unnecessary difficulties that could've been avoided if we had a dedicated Wazuh box.
