@@ -36,7 +36,7 @@ To set this up, follow commands below:
 
 ````
 set firewall name WAN-to-DMZ rule 2 action accept
-set firewall name WAN-to-DMZ rule 2 description "SSH Cpabilities"
+set firewall name WAN-to-DMZ rule 2 description "SSH Capabilities"
 set firewall name WAN-to-DMZ rule 2 destination address 172.16.50.4
 set firewall name WAN-to-DMZ rule 2 destination port 22
 set firewall name WAN-to-DMZ rule 2 protocol tcp
