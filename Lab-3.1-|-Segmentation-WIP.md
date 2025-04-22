@@ -32,7 +32,23 @@ Create a named user and add them to the local administrators group.  Change the 
 
 **RESTART VM TO TAKE EFFECT**
 
-## Update fw01 - LAN Configuration
+### Configure mgmt02
+
+mgmt02 is a windows server, place this on your management segment (check your adapter in vcenter!)
+* IP Address:  172.16.200.11
+* Netmask:  255.255.255.240 (yes this is a /28)
+* Gateway:  172.16.200.2
+* DNS:  172.16.200.2
+
+![image](https://github.com/user-attachments/assets/b3cf99c2-7caa-4306-91b6-f0afb0ac957a)
+
+**Go to Lusrmgr.msc to add an administrative user**
+
+![image](https://github.com/user-attachments/assets/6dcb8add-b2a8-469a-a3b5-c55f2e02a484)
+
+**Go to Control Panel -> System and Security -> System to change hostname**
+
+![image](https://github.com/user-attachments/assets/92f5a7ae-33b7-43d5-91de-3061ffc8d2ff)
 
 ## Deliverables
 
