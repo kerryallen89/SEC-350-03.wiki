@@ -84,11 +84,17 @@ show nat source rule 30
 * **hostname command**
 * **ping champlain.edu**
 
+![image](https://github.com/user-attachments/assets/5364994d-c036-4a23-8f37-8689a7232ef7)
+
 **Deliverable 2:  You should also be able to get to your DMZ based web server from WKS01.  Provide a screenshot from WKS01 similar to the one below:**
+
+![image](https://github.com/user-attachments/assets/450049bb-d531-4a28-bb8a-a70f3de2f406)
 
 **Deliverable 3.  On mgmt02, provide a screenshot similar to the following one**
 
 **Deliverable 4.  On Wazuh, provide a screenshot similar to the one below that shows your correct hostname, named administrative (sudo) user logged in and able to ping google.com and curl your web server.**
+
+![image](https://github.com/user-attachments/assets/14d411b4-baa3-4cc8-a1e2-5b095fb6923c)
 
 **Deliverable 5.  On mgmt1, provide a screenshot similar to the one below showing:**
 
@@ -96,6 +102,8 @@ show nat source rule 30
 * **another ping to google**
 * **traceroute to champlain.edu with 4 hops**
 
+![image](https://github.com/user-attachments/assets/00a48fb7-d998-4c9e-a25c-d0f2e998777c)
+
 **Deliverable 6.  A screenshot similar to the one below that shows a ping from web01 to wazuh.**
 
-**Deliverable 7.  export the firewall configurations at the end of week 3 for fw-mgmt and fw1.  The following command line will provide the most usable format.  Provide screenshots or links to your firewall configurations in github.**
+![image](https://github.com/user-attachments/assets/8937b2ec-624e-493c-bd77-e8214e2cecdd)
