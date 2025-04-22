@@ -126,7 +126,7 @@ After running the command above, you want to then run these three commands after
 
 The only issue I had with this lab was Wazuh, as it was with previous labs and on the assessment. Due to this lab being done after the assessment, I wasn't able to do some parts due to how the boxes were in their current state. The one thing I will say that I didn't like is the inconsistencies we had with having to download the agent on Jump which is impossible as our Wazuh Manager is on Jump. I understand the reasoning behind it, but it gave unnecessary difficulties that could've been avoided if we had a dedicated Wazuh box.
 
-###TROUBLESHOOTING:
+### TROUBLESHOOTING:
 
 I GOT WAZUH TO GET ON MY WEB01 VM. Had to mess with around with my firewall rules regarding DMZ to WAN and vice versa.
 
