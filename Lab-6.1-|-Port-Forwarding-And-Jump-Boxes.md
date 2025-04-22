@@ -98,13 +98,13 @@ So the external user gets into jump using an ssh key, you will still want to man
 
 ![{52EC2D42-FA70-46C1-BCC2-D6292CBFEA26}](https://github.com/user-attachments/assets/915382f0-51ef-4930-8d9d-4d273fd67e34)
 
-### Wazuh agent on Log
+### Wazuh agent on Web
 
-- This was changed from Jump to Log as Jump was turned into our Wazuh Manager, so I put this agent on an available box, which was Log.
+- This was changed from Jump to Web as Jump was turned into our Wazuh Manager, so I put this agent on an available box, which was Web.
 
 **UNABLE TO PERFORM, CANNOT CONNECT TO INTERNET AFTER ASSESSMENT WITHOUT MESSING UP CURRENT SETUP**
 
-Due to me unfortunately not being able to perform Curl on the site required in order to download the Agent onto Log01-kerry, I will at least show the steps and what it looks like when it successfully shows up (on my Nginx Agent).
+Due to me unfortunately not being able to perform Curl on the site required in order to download the Agent onto Web01-kerry, I will at least show the steps and what it looks like when it successfully shows up (on my Nginx Agent).
 
 ![{D002AB64-CAFD-4095-95B8-4C8B4BF534C1}](https://github.com/user-attachments/assets/8ac5d6bb-4869-4a8d-aa29-36fffc1b359e)
 
@@ -125,3 +125,12 @@ After running the command above, you want to then run these three commands after
 ### Reflection:
 
 The only issue I had with this lab was Wazuh, as it was with previous labs and on the assessment. Due to this lab being done after the assessment, I wasn't able to do some parts due to how the boxes were in their current state. The one thing I will say that I didn't like is the inconsistencies we had with having to download the agent on Jump which is impossible as our Wazuh Manager is on Jump. I understand the reasoning behind it, but it gave unnecessary difficulties that could've been avoided if we had a dedicated Wazuh box.
+
+###TROUBLESHOOTING:
+
+I GOT WAZUH TO GET ON MY WEB01 VM. Had to mess with around with my firewall rules regarding DMZ to WAN and vice versa.
+
+![image](https://github.com/user-attachments/assets/6ede605a-04ba-4623-a995-90713da5f7c6)
+
+![image](https://github.com/user-attachments/assets/359d1289-0ccc-4842-bd05-305b23fe30e4)
+
