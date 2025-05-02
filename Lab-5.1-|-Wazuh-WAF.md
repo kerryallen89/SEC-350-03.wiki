@@ -24,3 +24,5 @@ There are far too many inaccurate guides on mod_security out there, so please ju
 sudo yum install mod_security mod_security_crs php php-common php-opcache php-cli php-gd php-curl php-mysqlnd -y
 ````
 Once the installation has worked, make sure to delete, disable or discard rule 999 if you created one.  Make sure to commit so that we are locked down once again.
+
+WIP
