@@ -80,13 +80,49 @@ Took a bit to figure this out, but finally got it!
 
 ![image](https://github.com/user-attachments/assets/07bc4ed4-1b7d-4fe8-9eb7-8e51d90339ac)
 
-## Deliverables
+### Adding MGMT02 & WKS01 to Windows Group
 
-Deliverable 1.  Install Active Directory Domain Services on mgmt02. Join wks1 to your new domain. Provide a screenshot showing a whoami and an ipconfig /all on wsk1 that indicates you are logged in as a domain user yourname-user@yourdomain.local
+![image](https://github.com/user-attachments/assets/35f50378-a0f8-4f3a-a933-e427c7369b46)
+ 
+# Deliverables
+
+### Deliverable 1.  Install Active Directory Domain Services on mgmt02. Join wks1 to your new domain. Provide a screenshot showing a whoami and an ipconfig /all on wsk1 that indicates you are logged in as a domain user yourname-user@yourdomain.local
 
 ![image](https://github.com/user-attachments/assets/113524ea-e700-4c5d-b526-c831235cb6d9)
 
-Deliverable 2.  Figure out how to install Wazuh agents on wks1 and mgmt02, remember MGMT does not enjoy the same internet connectivity as LAN.  Provide a screenshot similar to the one below that shows these agents are registered with Wazuh.  Make sure to create a new Agent Group called windows.
+### Deliverable 2.  Figure out how to install Wazuh agents on wks1 and mgmt02, remember MGMT does not enjoy the same internet connectivity as LAN.  Provide a screenshot similar to the one below that shows these agents are registered with Wazuh.  Make sure to create a new Agent Group called windows.
 
 ![image](https://github.com/user-attachments/assets/53ae4b43-1a16-4315-b999-fda66e60e284)
+
+### Deliverable 3. Login to yourname@yourdomain on wks1. This should be a valid connection.  You should be able find the workstation login event within the events for the wks1 agent.
+
+![image](https://github.com/user-attachments/assets/ef57f2f9-57fc-49e5-8773-1812bff8fcfa)
+
+### Deliverable 4.  Login to eviluser@yourdomain on wks1.  This should fail.  Find the event where data.win.eventdata.targetUserName=eviluser
+
+![image](https://github.com/user-attachments/assets/5e52039b-0212-4ebd-b3da-d23da78182eb)
+
+### Deliverable 5.  RDP from wks1 to mgmt02 using your valid domain administrator credentials.  Find the event that shows that connection.
+
+Enable Remote Desktop Connection on Wks01
+
+Pull up Remote Desktop and the following:
+
+* **kerry.local\kerry-adm**
+
+![image](https://github.com/user-attachments/assets/8054a207-61ed-4f3f-8ae6-3af8a2d786dc)
+
+### Deliverable 6.  Do RDP test again but use incorrect credentials.  Make sure to show that this was a remote login attempt to include the source address or hostname
+
+![image](https://github.com/user-attachments/assets/4f8e1e36-346e-4411-a5f8-d16c37f38022)
+
+![image](https://github.com/user-attachments/assets/8b099730-b739-4076-b95b-7f583e95f466)
+
+### Deliverable 7.  Provide a link to a technical journal entry that describes: 
+* the changes required to your firewall or your dhcp server to allow wks1 to become a member of your domain.
+
+The changes I had to do were extensive. 
+
+* any issues you overcame like getting the wazuh agent installer copied over to mgmt02
+
 
