@@ -121,8 +121,10 @@ Pull up Remote Desktop and the following:
 ### Deliverable 7.  Provide a link to a technical journal entry that describes: 
 * the changes required to your firewall or your dhcp server to allow wks1 to become a member of your domain.
 
-The changes I had to do were extensive. 
+   * Had to do the standard changes to the firewall, such as allowing more ports to be open and adding rules to allow for wks01 and mgmt02 to talk to each other.
 
-* any issues you overcame like getting the wazuh agent installer copied over to mgmt02
+* any issues you overcame, like getting the wazuh agent installer copied over to mgmt02.
+
+   * I didn't really have issues with this part, I'm not gonna to lie. This was the only time Wazuh was ever nice to me, and I wish it really didn't happen on the last lab.
 
 
