@@ -60,6 +60,12 @@ set firewall name LAN-to-MGMT rule 31 protocol udp
 
 ## Joining wks1 to the new domain
 
+I had to change my DNS a bunch for this to work but the shown below is what worked for me!
+
+![{35B7DE15-EFBB-4BEF-AD41-C572CE414B67}](https://github.com/user-attachments/assets/55f4c614-510b-4d81-9cfb-6eb3ebbc2c08)
+
+![{AC744566-F4B2-4A76-921C-B2F130DA4954}](https://github.com/user-attachments/assets/7db72022-a386-471e-bda7-4282afca5376)
+
 ![image](https://github.com/user-attachments/assets/faef204c-b025-4dfc-853c-cafd5e652bac)
 
 Took a bit to figure this out, but finally got it!
